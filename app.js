@@ -42,9 +42,16 @@ function displayWeatherData(weatherDataClean) {
   addressElement.textContent = weatherDataClean.address;
   dateElement.textContent = weatherDataClean.date;
   descriptionElement.textContent = weatherDataClean.description;
-  tempElement.textContent =weatherDataClean.temperature;
-  windspeedElement.textContent = weatherDataClean.windspeed;
-  humidityElement.textContent = weatherDataClean.humidity;
+
+  if (document.querySelector("span.active-unit").textContent == '°C') {
+    tempElement.textContent =`${weatherDataClean.temperature} °C `;
+    windspeedElement.textContent = `${weatherDataClean.windspeed} km/h`;
+  }else {
+    tempElement.textContent =`${weatherDataClean.temperature} °F `;
+    windspeedElement.textContent = `${weatherDataClean.windspeed} mph`;
+  }
+  
+  humidityElement.textContent = `${weatherDataClean.humidity} %`;
 }
 
 
@@ -61,7 +68,7 @@ searchBtn.addEventListener("click",(event) => {
   event.preventDefault();
   console.log(searchBox.value)
   //get new data based on active unit
-  if (document.querySelector(".active-unit").textContent == '°C') {
+  if (document.querySelector("span.active-unit").textContent == '°C') {
     getRawWeatherData(searchBox.value, "metric")
   }else {
     getRawWeatherData(searchBox.value, "us")
