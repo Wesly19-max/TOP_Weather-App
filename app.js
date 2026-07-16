@@ -1,12 +1,22 @@
 async function getRawWeatherData(searchBoxValue,unit) {
-    
-  //use that location to display weather data for that location
-  let weather = await fetch(`https://weather.visualcrossing.com/VisualCrossingWebServices/rest/services/timeline/${searchBoxValue}?unitGroup=${unit}&key=R3AJLT7T524HFVNUKHYCZFDU2&contentType=json`);
-  let response = await weather.json();
-  let weatherDataClean = createWeatherData(response);
-  displayWeatherData(weatherDataClean)
-  console.log(response)
+  try {
+    //use that location to display weather data for that location
+    let weather = await fetch(`https://weather.visualcrossing.com/VisualCrossingWebServices/rest/services/timeline/${searchBoxValue}?unitGroup=${unit}&key=R3AJLT7T524HFVNUKHYCZFDU2&contentType=json`);
+    let response = await weather.json();
+    let weatherDataClean = createWeatherData(response);
+    displayWeatherData(weatherDataClean)
+    console.log(response)
 
+  }catch(error) {
+    
+
+    //remove weather data dom node elements
+      //initialize dom node elements
+    document.querySelector(".weather-data").textContent = ''
+    //add text for error div element
+    document.querySelector(".error-div").textContent = "Error fetching the weather data"
+  }
+  
   
 }
 
@@ -24,13 +34,54 @@ function createWeatherData(weatherJsonData) {
 
 function displayWeatherData(weatherDataClean) {
   console.log(weatherDataClean)
+
+  //refresh data first
+  document.querySelector('.error-div').textContent = '';
+  document.querySelector('.weather-data').textContent = '';
   //initialize dom node elements
-  const addressElement = document.querySelector(".address");
-  const dateElement = document.querySelector(".date");
-  const descriptionElement = document.querySelector(".description");
-  const tempElement = document.querySelector(".temperature")
-  const windspeedElement = document.querySelector(".windspeed")
-  const humidityElement = document.querySelector(".humidity")
+  const addressElement = document.createElement("h2");
+  addressElement.classList.add('address')
+  const dateElement = document.createElement('h3')
+  dateElement.classList.add('date')
+  const descriptionElement = document.createElement('h4')
+  descriptionElement.classList.add('description')
+  const tempElement= document.createElement('h2')
+  tempElement.classList.add('temperature')
+  const tempWordElement = document.createElement('h4')
+  tempWordElement.classList.add('temperature-word')
+  const windspeedElement = document.createElement('h2')
+  windspeedElement.classList.add('windspeed')
+  const windSpeedWordElement= document.createElement('h4')
+  windSpeedWordElement.classList.add('windspeed-word')
+  const humidityElement = document.createElement('h2')
+  humidityElement.classList.add('humidity')
+  const humidityWordElement = document.createElement('h4')
+  humidityWordElement.classList.add('humidity-word')
+
+  const weatherDataCard1 = document.createElement('div')
+  weatherDataCard1.classList.add('weather-data-card')
+  const weatherDataCard2 = document.createElement('div')
+  weatherDataCard2.classList.add('weather-data-card')
+  const weatherDataCard3 = document.createElement('div')
+  weatherDataCard3.classList.add('weather-data-card')
+
+  //append 2 h elements to weather-data-card
+  weatherDataCard1.appendChild(tempElement)
+  weatherDataCard1.appendChild(tempWordElement)
+  weatherDataCard2.appendChild(windspeedElement)
+  weatherDataCard2.appendChild(windSpeedWordElement)
+  weatherDataCard3.appendChild(humidityElement)
+  weatherDataCard3.appendChild(humidityWordElement)
+
+
+  //append dom elements to weather-data-div
+  document.querySelector(".weather-data").appendChild(addressElement);
+  document.querySelector(".weather-data").appendChild(dateElement);
+  document.querySelector(".weather-data").appendChild(descriptionElement);
+  document.querySelector(".weather-data").appendChild(weatherDataCard1);
+  document.querySelector(".weather-data").appendChild(weatherDataCard2);
+  document.querySelector(".weather-data").appendChild(weatherDataCard3);
+
   //remove dom node elements
   addressElement.textContent = "";
   dateElement.textContent = ""
@@ -38,6 +89,10 @@ function displayWeatherData(weatherDataClean) {
   tempElement.textContent = ""
   windspeedElement.textContent = ""
   humidityElement.textContent = ""
+  tempWordElement.textContent = ""
+  windSpeedWordElement.textContent = ""
+  humidityWordElement.textContent = ""
+
   //replace dom node element content with weather data
   addressElement.textContent = weatherDataClean.address;
   dateElement.textContent = weatherDataClean.date;
@@ -52,6 +107,10 @@ function displayWeatherData(weatherDataClean) {
   }
   
   humidityElement.textContent = `${weatherDataClean.humidity} %`;
+
+  tempWordElement.textContent = "temperature"
+  windSpeedWordElement.textContent = "windspeed"
+  humidityWordElement.textContent = "humidity"
 }
 
 

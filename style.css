@@ -36,3 +36,7 @@ div {
 .active-unit {
   font-weight:900;
 }
+
+.error-div {
+  font-size:32px;
+}
