@@ -21,3 +21,19 @@ function createWeatherData(weatherJsonData) {
     humidity:weatherJsonData.days[0].humidity
   }
 }
+
+function displayWeatherData(weatherDataClean) {
+  console.log(weatherDataClean)
+}
+
+
+
+//when search button is clicked, take the value of the input field and get raw weather data
+let searchBtn = document.querySelector("button")
+let searchBox = document.querySelector("#search-location")
+
+searchBtn.addEventListener("click",(event) => {
+  event.preventDefault();
+  console.log(searchBox.value)
+  getRawWeatherData(searchBox.value)
+})
