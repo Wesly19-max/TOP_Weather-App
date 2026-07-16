@@ -25,8 +25,26 @@ function createWeatherData(weatherJsonData) {
 function displayWeatherData(weatherDataClean) {
   console.log(weatherDataClean)
   //initialize dom node elements
-
-  //
+  const addressElement = document.querySelector(".address");
+  const dateElement = document.querySelector(".date");
+  const descriptionElement = document.querySelector(".description");
+  const tempElement = document.querySelector(".temperature")
+  const windspeedElement = document.querySelector(".windspeed")
+  const humidityElement = document.querySelector(".humidity")
+  //remove dom node elements
+  addressElement.textContent = "";
+  dateElement.textContent = ""
+  descriptionElement.textContent = ""
+  tempElement.textContent = ""
+  windspeedElement.textContent = ""
+  humidityElement.textContent = ""
+  //replace dom node element content with weather data
+  addressElement.textContent = weatherDataClean.address;
+  dateElement.textContent = weatherDataClean.date;
+  descriptionElement.textContent = weatherDataClean.description;
+  tempElement.textContent =weatherDataClean.temperature;
+  windspeedElement.textContent = weatherDataClean.windspeed;
+  humidityElement.textContent = weatherDataClean.humidity;
 }
 
 
@@ -43,7 +61,7 @@ searchBtn.addEventListener("click",(event) => {
   event.preventDefault();
   console.log(searchBox.value)
   //get new data based on active unit
-  if (activeUnit.textContent == '°C') {
+  if (document.querySelector(".active-unit").textContent == '°C') {
     getRawWeatherData(searchBox.value, "metric")
   }else {
     getRawWeatherData(searchBox.value, "us")
