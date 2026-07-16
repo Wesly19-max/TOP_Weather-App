@@ -5,7 +5,6 @@ async function getRawWeatherData(searchBoxValue,unit) {
     let response = await weather.json();
     let weatherDataClean = createWeatherData(response);
     displayWeatherData(weatherDataClean)
-    console.log(response)
 
   }catch(error) {
     
@@ -33,7 +32,6 @@ function createWeatherData(weatherJsonData) {
 }
 
 function displayWeatherData(weatherDataClean) {
-  console.log(weatherDataClean)
 
   //refresh data first
   document.querySelector('.error-div').textContent = '';
@@ -121,11 +119,9 @@ let searchBox = document.querySelector("#search-location")
 let toggleUnitBtn = document.querySelector(".toggle-unit-btn")
 let activeUnit =document.querySelector("span.active-unit")
 let nonActiveUnit = document.querySelector("span.non-active-unit")
-console.log(activeUnit)
 
 searchBtn.addEventListener("click",(event) => {
   event.preventDefault();
-  console.log(searchBox.value)
   //get new data based on active unit
   if (document.querySelector("span.active-unit").textContent == '°C') {
     getRawWeatherData(searchBox.value, "metric")
@@ -147,9 +143,6 @@ toggleUnitBtn.addEventListener("click",() => {
   //add class active-unit to nonActiveUnit
   nonActiveUnit.classList.remove("non-active-unit")
   nonActiveUnit.classList.add("active-unit")
-  console.log(activeUnit)
-  console.log(nonActiveUnit)
-  console.log(activeUnit.textContent)
   //get new data based on active unit
   if (document.querySelector("span.active-unit").textContent == '°C') {
     getRawWeatherData(searchBox.value, "metric")
